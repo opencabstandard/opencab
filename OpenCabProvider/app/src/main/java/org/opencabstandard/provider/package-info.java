@@ -298,5 +298,19 @@
  * <p>This specification uses the phrases MUST, MUST NOT, MAY, SHOULD, and SHOULD NOT as defined in
  * <a href="https://datatracker.ietf.org/doc/html/rfc2119">RFC 2119</a> to refer to functionality
  * that is required for compliance or that is optional, suggested, or recommended.</p>
+ * 
+ * <h3>8. R8/ProGuard Keep Rules</h3>
+ * 
+ * If you are leveraging a code optimization pass on your Android application and using example code
+ * from this project, you will want to add the following keep rule:
+ * 
+ * <pre class="language-proguard"> {@code
+ *   -keep class org.opencabstandard.provider.** { *; }
+ * } </pre>
+ * 
+ * This ensures that contract classes like {@link org.opencabstandard.provider.IdentityContract.DriverSession}
+ * will be available when parsing bundles from a <a href="https://developer.android.com/reference/android/content/ContentResolver">ContentResolver</a>. 
+ * Without this keep rule, you will see <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/ClassNotFoundException.html">ClassNotFoundException</a>
+ * errors when recieving a broadcast event.
  */
 package org.opencabstandard.provider;
