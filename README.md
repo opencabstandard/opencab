@@ -22,4 +22,4 @@ If you are leveraging a code optimization pass on your Android application and u
 -keep class org.opencabstandard.provider.** { *; }
 ```
 
-This ensures that contract classes like [IdentityContract.DriverSession](OpenCabProvider/app/src/main/java/org/opencabstandard/provider/IdentityContract.java#L252) will be available when parsing bundles from a `ContentResolver`. Without this keep rule, you will see `ClassNotFoundException` errors when recieving a broadcast event.
+This ensures that contract classes like [IdentityContract.DriverSession](OpenCabProvider/app/src/main/java/org/opencabstandard/provider/IdentityContract.java#L252) will be available when parsing bundles from a [ContentResolver](https://developer.android.com/reference/android/content/ContentResolver). Without including this keep rule for both providers and consumers, the latter will see [ClassNotFoundException](https://docs.oracle.com/javase/8/docs/api/java/lang/ClassNotFoundException.html) errors when receiving a broadcast event.

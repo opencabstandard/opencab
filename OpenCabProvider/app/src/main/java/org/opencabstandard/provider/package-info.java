@@ -310,7 +310,7 @@
  * 
  * This ensures that contract classes like {@link org.opencabstandard.provider.IdentityContract.DriverSession}
  * will be available when parsing bundles from a <a href="https://developer.android.com/reference/android/content/ContentResolver">ContentResolver</a>. 
- * Without this keep rule, you will see <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/ClassNotFoundException.html">ClassNotFoundException</a>
- * errors when recieving a broadcast event.
+ * Without including this keep rule for both providers and consumers, the latter will see <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/ClassNotFoundException.html">ClassNotFoundException</a>
+ * errors when receiving a broadcast event.
  */
 package org.opencabstandard.provider;
