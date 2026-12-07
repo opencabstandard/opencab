@@ -1,1 +1,2 @@
 -keep class org.opencabstandard.provider.** { *; }
+-keep class io.jsonwebtoken.impl.** {*;}
